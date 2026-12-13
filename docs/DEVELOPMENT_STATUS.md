@@ -1,11 +1,15 @@
 # Development status
 
-## What was verified
-- The uploaded ZIP had empty source/test/config/docs directories and no Python source files; it was insufficient to modify the existing implementation.
-- A new, small Python baseline was created in this output package.
-- It has eleven callable skill functions and a CLI for budget sizing, exit planning, risk checks, paper-order simulation, and a close-only toy backtest.
+## Done
 
-## What has not been verified
-- This is not installed or executed on the user's Mac.
-- External market-data integration, scheduled jobs, a dashboard, real news/filing retrieval, and broker connectors are not implemented.
-- The project is not production-ready and has not undergone an independent security audit.
+- Eleven skill functions in `src/iti/skills.py`: opening-range scan, headline triage, entry check, exit plan, budget sizing, risk check, close-only backtest, paper order, price alert, earnings growth and disclosure-row parsing.
+- A command-line tool (`iti`) for budget sizing, exit planning, risk checks, paper-order simulation and backtesting.
+- Unit tests for the skill functions (`pytest -q`).
+- No third-party runtime dependencies: the toolkit uses only the Python standard library.
+
+## Not built yet
+
+- Market-data integration, scheduled jobs and a dashboard.
+- Real news and filing retrieval.
+- Broker connectors. Orders are simulated only.
+- An independent security review. The project is not production-ready.
