@@ -1,22 +1,24 @@
-# IndiaTradingIntelligence (development baseline)
+# IndiaTradingIntelligence
 
-An offline-first Python foundation for the 11 research skills: scanner, news triage, entry timing, exit planning, backtesting, risk management, position sizing, paper-order workflow, alerts, earnings arithmetic, and disclosure-row normalization.
+An offline-first Python toolkit for market research and simulation-only paper trading. It covers eleven research tasks: opening-range scanning, news triage, entry timing, exit planning, backtesting, risk checks, position sizing, paper orders, price alerts, earnings arithmetic and disclosure-row normalisation.
 
-## Important status
+## Status: early baseline
 
-This is a **new baseline built because the uploaded ZIP contained no application source files**. It is not a completed reconstruction of the code on your Mac. The current broker module is deliberately a simulation only: it does not connect to Alpaca, IBKR, or any other broker; it cannot submit or cancel live orders. No real brokerage credentials are needed.
+This is a small, deliberately explicit first version.
 
-The first implementations are intentionally small and explicit. News triage uses keywords; disclosure tracking normalizes rows supplied by the caller and does not fetch filings; earnings analysis performs arithmetic on supplied values; backtesting is a toy close-only moving-average simulation. None is a prediction or investment advice. Results omit realistic transaction costs and other market frictions unless stated.
+- **Simulation only.** The broker module does not connect to Alpaca, IBKR or any other broker, and it cannot submit or cancel real orders. No brokerage credentials are needed.
+- **Simple by design.** News triage uses keywords. Disclosure tracking normalises rows you pass in and does not fetch filings. Earnings analysis is arithmetic on supplied values. The backtest is a basic close-only moving-average simulation.
+- **Not advice.** Nothing here is a prediction or investment advice. Results leave out realistic transaction costs and other market frictions unless stated.
 
 ## Requirements
 
 Python 3.10+; runtime uses only the standard library. Tests use `pytest`.
 
-## Setup on macOS
+## Setup
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -e .
 python -m pip install pytest
 pytest -q
@@ -48,11 +50,11 @@ iti backtest closes.json --fast 3 --slow 5
 
 ## Safety principles
 
-- No live trading path exists in this baseline.
+- There is no live trading path in this version.
 - An explicit `--approve` flag only marks a simulated order accepted; it does not contact a broker.
 - Every order must pass risk checks in this implementation.
 - Validate all data and results independently before making decisions.
-- Do not paste keys or secrets into chat or commit them to source control.
+- Never commit API keys or other secrets to source control.
 
 ## Remaining work before production use
 
